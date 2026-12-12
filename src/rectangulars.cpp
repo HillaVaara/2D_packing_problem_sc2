@@ -64,3 +64,36 @@ bool overlap(int index, struct Rec &recs)
     }
     return false; //if no overlap is detected
 }
+
+double footprint(struct Rec &recs)
+{
+    double x_min;
+    double x_max;
+    double y_min;
+    double y_max;
+    for (int k = 0; k < recs.position_x.size(); k++)
+    {
+        if (k == 0){
+            x_min = recs.position_x[k];
+            y_min = recs.position_y[k];
+            x_max = recs.position_x[k] + recs.width[k];
+            y_max = recs.position_y[k] + recs.height[k];
+            continue;
+        }
+        if (recs.position_x[k] < x_min){
+            x_min = recs.position_x[k];
+        }
+        if (x_max < recs.position_x[k] + recs.width[k]){
+            x_max = recs.position_x[k] + recs.width[k];
+        }
+        if (recs.position_y[k] < y_min){
+            y_min = recs.position_y[k];
+        }
+        if (y_max < recs.position_y[k] + recs.height[k]){
+            y_max = recs.position_y[k] + recs.height[k];
+        }
+    }
+    double w = x_max - x_min;
+    double h = y_max - y_min;
+    return w * h;
+}

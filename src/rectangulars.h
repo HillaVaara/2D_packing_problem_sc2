@@ -10,3 +10,4 @@ struct Rec
 
 int initialize(int amount, double h, struct Rec &recs);
 bool overlap(int index, struct Rec &recs);
+double footprint(struct Rec &recs);
