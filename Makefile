@@ -1,6 +1,6 @@
 CC = g++-16
 CFLAGS = -std=c++26
-srcfiles := src/main.cpp src/rectangulars.cpp
+srcfiles := src/main.cpp src/rectangulars.cpp src/operations.cpp
 exes := run/main.o
 # Only main.o required in exes? Then delete this and the line below
 # run/rectangulars.o

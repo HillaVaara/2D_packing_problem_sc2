@@ -5,16 +5,16 @@
 
 int initialize(int amount, double h, struct Rec &recs)
 {
-    double min_size = 0.1; //smallest value that the side of a rectangular can take
-    double max_size = h / 10.0; //maximum width and length is the length of the side of the box divided by 10
+    double min_size = 1.0; //smallest value that the side of a rectangular can take
+    double max_size = h / 5.0; //maximum width and length is the length of the side of the box divided by 10
     std::mt19937_64 generator(std::chrono::system_clock::now().time_since_epoch().count());
     std::uniform_real_distribution<> distr(0.0, h - min_size);
     for (int i = 0; i < amount; i++)
     {
         double value_x = distr(generator);
         double value_y = distr(generator);
-        std::uniform_real_distribution<> distr_width(0.0, std::min(h - value_x, max_size)); //min functions ensure the rectangulars don't go out of the box
-        std::uniform_real_distribution<> distr_height(0.0, std::min(h - value_y, max_size));
+        std::uniform_real_distribution<> distr_width(min_size, std::min(h - value_x, max_size)); //min functions ensure the rectangulars don't go out of the box
+        std::uniform_real_distribution<> distr_height(min_size, std::min(h - value_y, max_size));
         double value_width = distr_width(generator);
         double value_height = distr_height(generator);
         if (i == 0)
@@ -34,12 +34,18 @@ int initialize(int amount, double h, struct Rec &recs)
     }
     return 0;
 }
-
-bool overlap(int index, struct Rec &recs)
+//all = true if you want to compare to all other recs, all = false if only to those with index larger than the given
+bool overlap(int index, bool all, struct Rec &recs)
 {
     std::vector <double> x_range = {recs.position_x[index], recs.position_x[index] + recs.width[index]};
     std::vector <double> y_range = {recs.position_y[index], recs.position_y[index] + recs.height[index]};
-    for (int j = index + 1; j < recs.position_x.size(); j++)
+    if (all == true){
+        int j = 0;
+    }
+    else {
+        int j = index + 1;
+    }
+    for (int j; j < recs.position_x.size(); j++)
     {
         bool x_status = false; //we set status = true if overlap is detected
         bool y_status = false;
