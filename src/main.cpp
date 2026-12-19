@@ -1,21 +1,20 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <vector>
 #include "rectangulars.h"
 #include "operations.h"
 
 void print_configs(const char* filename, struct Rec &recs);
 
-int main(int argc, char *argv[])
+int main()
 {   
+    // Getting input values
+    std::ifstream file("run/input.txt");
+    int N;
+    file >> N;
     double length;
-    int N = std::stoi(argv[1]);
-    if (argc > 2){
-        length = std::stod(argv[2]);
-    }
-    else {
-        length = N;
-    }
+    file >> length;
     // Creating the initial configuration
     struct Rec recs;
     bool overlap_check = true;

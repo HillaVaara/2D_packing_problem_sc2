@@ -3,6 +3,7 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <vector>
 
 double choose_rec(struct Rec &recs)
 {
@@ -39,6 +40,62 @@ bool move(struct Rec &recs, double box_length)
             recs.position_y[chosen_rec] = old_coordinate;
             return false;
         }
+    }
+    return true;
+}
+
+bool rotate(struct Rec &recs)
+{
+    int chosen_rec = choose_rec(recs);
+    // Store current coordinates, height and width
+    double old_x = recs.position_x[chosen_rec];
+    double old_y = recs.position_y[chosen_rec];
+    double old_width = recs.width[chosen_rec];
+    double old_height = recs.height[chosen_rec];
+    recs.position_x[chosen_rec] = old_x + old_width/2 - old_height/2;
+    recs.position_y[chosen_rec] = old_y + old_height/2 - old_width/2;
+    recs.width[chosen_rec] = old_height;
+    recs.height[chosen_rec] = old_width;
+    if (overlap(chosen_rec, true, recs) == true){
+        recs.position_x[chosen_rec] = old_x;
+        recs.position_y[chosen_rec] = old_y;
+        recs.width[chosen_rec] = old_width;
+        recs.height[chosen_rec] = old_height;
+        return false;
+    }
+    return true;
+}
+
+bool swap(struct Rec &recs)
+{
+    int chosen_rec1 = choose_rec(recs);
+    int chosen_rec2 = choose_rec(recs);
+    while (chosen_rec2 == chosen_rec1){
+        chosen_rec2 = choose_rec(recs);
+    }
+    // Store current coordinates
+    std::vector<double> old_coordinate1 = {recs.position_x[chosen_rec1], recs.position_y[chosen_rec1]};
+    std::vector<double> old_coordinate2 = {recs.position_x[chosen_rec2], recs.position_y[chosen_rec2]};
+    // Swap the coordinates
+    recs.position_x[chosen_rec1] = old_coordinate2[0];
+    recs.position_y[chosen_rec1] = old_coordinate2[1];
+    recs.position_x[chosen_rec2] = old_coordinate1[0];
+    recs.position_y[chosen_rec2] = old_coordinate1[1];
+    if (overlap(chosen_rec1, true, recs) == true){
+        // Return the original recs back to original places
+        recs.position_x[chosen_rec1] = old_coordinate1[0];
+        recs.position_y[chosen_rec1] = old_coordinate1[1];
+        recs.position_x[chosen_rec2] = old_coordinate2[0];
+        recs.position_y[chosen_rec2] = old_coordinate2[1];
+        return false;
+    }
+    else if (overlap(chosen_rec2, true, recs) == true){
+        // Return the original recs back to original places
+        recs.position_x[chosen_rec1] = old_coordinate1[0];
+        recs.position_y[chosen_rec1] = old_coordinate1[1];
+        recs.position_x[chosen_rec2] = old_coordinate2[0];
+        recs.position_y[chosen_rec2] = old_coordinate2[1];
+        return false;
     }
     return true;
 }
